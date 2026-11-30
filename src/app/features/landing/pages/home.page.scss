@@ -1,0 +1,183 @@
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('/assets/landing/fonts/big-shoulders-display-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('/assets/landing/fonts/archivo-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/assets/landing/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('/assets/landing/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.landing {
+  --l-carbon: #0d0c0b;
+  --l-carbon-2: #161412;
+  --l-carbon-3: #201d1a;
+  --l-ceniza: #8a8580;
+  --l-ceniza-claro: #c9c3bb;
+  --l-hueso: #f2ede6;
+  --l-brasa: #e2401c;
+  --l-brasa-viva: #ff5a1f;
+  --l-ambar: #f2a33a;
+  --l-linea: rgb(242 237 230 / 0.12);
+
+  --l-font-display: 'Big Shoulders Display', sans-serif;
+  --l-font-body: 'Archivo', system-ui, sans-serif;
+  --l-font-mono: 'IBM Plex Mono', monospace;
+
+  position: relative;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--l-carbon);
+  color: var(--l-hueso);
+  font-family: var(--l-font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  interpolate-size: allow-keywords;
+
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 160px 160px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--l-ambar);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  .l-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    font-family: var(--l-font-mono);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .l-btn--primary {
+    background-color: var(--l-brasa);
+    color: var(--l-carbon);
+    border: 1px solid var(--l-brasa);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--l-brasa-viva);
+      border-color: var(--l-brasa-viva);
+      color: var(--l-carbon);
+    }
+  }
+
+  .l-btn--ghost {
+    background-color: transparent;
+    color: var(--l-hueso);
+    border: 1px solid var(--l-linea);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--l-ambar);
+      color: var(--l-ambar);
+    }
+  }
+
+  .l-btn--xl {
+    min-height: 56px;
+    padding-inline: 2.25rem;
+    font-size: 0.9rem;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .landing .l-reveal-title {
+      animation: l-title-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+@keyframes l-title-reveal {
+  from {
+    opacity: 0.15;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing *,
+  .landing *::before,
+  .landing *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .landing details::details-content {
+    transition: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

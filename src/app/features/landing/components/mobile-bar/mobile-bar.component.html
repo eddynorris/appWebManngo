@@ -1,0 +1,11 @@
+<div class="l-mobile-bar" [class.is-hidden]="hidden()" [attr.aria-hidden]="hidden()">
+  <a
+    class="l-mobile-bar__btn"
+    [href]="whatsappUrl"
+    target="_blank"
+    rel="noopener"
+    [attr.tabindex]="hidden() ? -1 : null"
+  >
+    {{ content.cta }}
+  </a>
+</div>

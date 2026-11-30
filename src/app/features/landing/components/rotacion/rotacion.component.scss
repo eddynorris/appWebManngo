@@ -1,0 +1,175 @@
+.l-rotacion {
+  position: relative;
+  background-color: var(--l-carbon);
+  border-bottom: 1px solid var(--l-linea);
+}
+
+.l-rotacion__stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--l-carbon);
+}
+
+.l-rotacion__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background-color: var(--l-carbon);
+}
+
+.l-rotacion__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(13 12 11 / 0.45) 0%,
+    rgb(13 12 11 / 0.08) 38%,
+    rgb(13 12 11 / 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.l-rotacion__overlay {
+  position: relative;
+  z-index: 2;
+  max-width: 1360px;
+  height: 100%;
+  margin-inline: auto;
+  padding: 5.5rem clamp(1rem, 3vw, 2.5rem) 2rem;
+}
+
+.l-rotacion__kicker {
+  margin: 0 0 1.25rem;
+  font-family: var(--l-font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--l-ambar);
+}
+
+.l-callout {
+  position: absolute;
+  left: clamp(1rem, 3vw, 2.5rem);
+  right: clamp(1rem, 3vw, 2.5rem);
+  bottom: clamp(2rem, 6vh, 4rem);
+  max-width: 28rem;
+  padding: 1.25rem 1.5rem;
+  background-color: rgb(13 12 11 / 0.82);
+  border-left: 2px solid var(--l-brasa);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &.is-active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+}
+
+.l-callout__num {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--l-font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--l-ambar);
+}
+
+.l-callout__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--l-font-display);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 0.92;
+  text-transform: uppercase;
+  color: var(--l-hueso);
+}
+
+.l-callout__text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--l-ceniza-claro);
+}
+
+/* En móvil el frame va contenido arriba y las callouts quedan debajo del saco. */
+@media (max-width: 767px) {
+  .l-callout {
+    top: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .l-rotacion__veil {
+    background: radial-gradient(
+      circle at 50% 50%,
+      transparent 28%,
+      rgb(13 12 11 / 0.72) 100%
+    );
+  }
+
+  .l-callout {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-38%);
+
+    &.is-active {
+      transform: translateY(-50%);
+    }
+  }
+
+  .l-callout--left {
+    left: clamp(1.5rem, 4vw, 3.5rem);
+    right: auto;
+  }
+
+  .l-callout--right {
+    left: auto;
+    right: clamp(1.5rem, 4vw, 3.5rem);
+  }
+}
+
+/* Modo estático (prefers-reduced-motion o sin GSAP) */
+.l-rotacion__static {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 3vw, 2.5rem);
+  display: grid;
+  gap: 2.5rem;
+}
+
+.l-rotacion__static-media {
+  border: 1px solid var(--l-linea);
+  background-color: var(--l-carbon-2);
+}
+
+.l-rotacion__fallback-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.l-rotacion__static-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.l-callout-static {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--l-linea);
+}
+
+@media (min-width: 960px) {
+  .l-rotacion__static {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+  }
+}

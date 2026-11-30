@@ -32,6 +32,7 @@ describe('DashboardService', () => {
         alertas_stock_bajo: [],
         alertas_lotes_bajos: [],
         clientes_con_saldo_pendiente: [],
+        total_deuda_clientes: 0,
       };
 
       service.getDashboardData().subscribe(response => {

@@ -1,0 +1,54 @@
+<section id="como-pedir" class="l-how">
+  <div class="l-how__container">
+    <header class="l-how__header">
+      <p class="l-how__eyebrow">{{ content.eyebrow }}</p>
+      <h2 class="l-how__title l-reveal-title">{{ content.titulo }}</h2>
+    </header>
+
+    <ol class="l-steps">
+      @for (paso of content.pasos; track paso.numero) {
+        <li class="l-step">
+          <span class="l-step__num">{{ paso.numero }}</span>
+          <h3 class="l-step__title">{{ paso.titulo }}</h3>
+          <p class="l-step__text">{{ paso.texto }}</p>
+        </li>
+      }
+    </ol>
+
+    <div class="l-faqs">
+      @for (faq of content.faqs; track faq.pregunta) {
+        <details class="l-faq" name="pedido">
+          <summary class="l-faq__summary">
+            <span>{{ faq.pregunta }}</span>
+            <span class="l-faq__marker" aria-hidden="true"></span>
+          </summary>
+          <div class="l-faq__body">
+            <p>{{ faq.respuesta }}</p>
+            @if (faq.esMayorista) {
+              <a
+                class="l-faq__wa"
+                [href]="wholesaleHref"
+                target="_blank"
+                rel="noopener"
+              >
+                {{ content.ctaMayoristaFaq }}
+              </a>
+            }
+          </div>
+        </details>
+      }
+    </div>
+
+    <div class="l-how__cta-wrap">
+      <a
+        #finalCta
+        class="l-btn l-btn--primary l-btn--xl"
+        [href]="finalWhatsappUrl()"
+        target="_blank"
+        rel="noopener"
+      >
+        {{ content.ctaFinal }}
+      </a>
+    </div>
+  </div>
+</section>

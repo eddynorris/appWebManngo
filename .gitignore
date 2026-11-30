@@ -170,3 +170,6 @@ bazel-out/
 
 # Backup files
 *.backup
+
+# Material en bruto de la landing (videos originales); se procesa con scripts/preparar-medios-landing.sh
+/media-fuente

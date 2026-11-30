@@ -1,0 +1,59 @@
+<section
+  id="rotacion"
+  #rotacionSection
+  class="l-rotacion"
+  [class.l-rotacion--static]="!isInteractive()"
+>
+  <!-- FRAMES ROTACIÓN 3D: carpetas assets/landing/rotacion/{desktop,mobile}/frame-001.webp…; regenerar con scripts/preparar-medios-landing.sh y actualizar ROTACION_FRAMES -->
+  @if (isInteractive()) {
+    <div class="l-rotacion__stage" #stageRef>
+      <canvas
+        #rotacionCanvas
+        class="l-rotacion__canvas"
+        aria-hidden="true"
+      ></canvas>
+      <div class="l-rotacion__veil" aria-hidden="true"></div>
+
+      <div class="l-rotacion__overlay">
+        <p class="l-rotacion__kicker">{{ content.etiqueta }}</p>
+
+        @for (beneficio of beneficios; track beneficio.numero; let i = $index) {
+          <article
+            class="l-callout"
+            [class.l-callout--left]="i % 2 === 0"
+            [class.l-callout--right]="i % 2 === 1"
+            [class.is-active]="activeCallout() === i"
+          >
+            <span class="l-callout__num">{{ beneficio.numero }}</span>
+            <h2 class="l-callout__title">{{ beneficio.titulo }}</h2>
+            <p class="l-callout__text">{{ beneficio.texto }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="l-rotacion__static">
+      <div class="l-rotacion__static-media">
+        <img
+          [src]="fallbackSrc()"
+          loading="lazy"
+          [alt]="content.imagenAlt"
+          width="1280"
+          height="720"
+          class="l-rotacion__fallback-img"
+        />
+      </div>
+
+      <div class="l-rotacion__static-list">
+        <p class="l-rotacion__kicker">{{ content.etiqueta }}</p>
+        @for (beneficio of beneficios; track beneficio.numero) {
+          <article class="l-callout-static">
+            <span class="l-callout__num">{{ beneficio.numero }}</span>
+            <h2 class="l-callout__title">{{ beneficio.titulo }}</h2>
+            <p class="l-callout__text">{{ beneficio.texto }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  }
+</section>

@@ -1,41 +1,49 @@
-<header class="header">
-  <nav class="navbar">
-    <div class="nav-container">
-      <!-- Logo -->
-      <div class="nav-logo">
-        <a (click)="scrollToSection('hero')" class="logo-link" style="cursor: pointer;">
-          <img src="assets/images/manngo-logo-3.png" alt="Manngo Logo" class="logo-image" width="160" height="auto">
-        </a>
-      </div>
+<header class="l-header">
+  <div class="l-header__inner">
+    <a
+      class="l-header__brand"
+      href="#hero"
+      [attr.aria-label]="content.marcaAlt"
+      (click)="scrollTo($event, '#hero')"
+    >
+      <img
+        [src]="logoSrc"
+        [alt]="content.marcaAlt"
+        class="l-header__logo"
+        width="104"
+        height="52"
+      />
+    </a>
 
-      <!-- Desktop Navigation -->
-      <ul class="nav-menu" [class.active]="isMenuOpen">
-        <li class="nav-item">
-          <a (click)="scrollToSection('productos')" class="nav-link" [class.active]="isActiveSection('productos')" style="cursor: pointer;">PRODUCTOS</a>
-        </li>
-<!--         <li class="nav-item">
-          <a (click)="scrollToSection('beneficios')" class="nav-link" [class.active]="isActiveSection('beneficios')" style="cursor: pointer;">BENEFICIOS</a>
-        </li>
-        <li class="nav-item">
-          <a (click)="scrollToSection('recetas')" class="nav-link" [class.active]="isActiveSection('recetas')" style="cursor: pointer;">RECETAS</a>
-        </li>
-        <li class="nav-item">
-          <a (click)="scrollToSection('testimonios')" class="nav-link" [class.active]="isActiveSection('testimonios')" style="cursor: pointer;">TESTIMONIOS</a>
-        </li> -->
-        <li class="nav-item">
-          <a (click)="scrollToSection('contacto')" class="nav-link" [class.active]="isActiveSection('contacto')" style="cursor: pointer;">CONTACTO</a>
-        </li>
-        <li class="nav-item">
-          <a href="/admin" class="nav-link admin-link">Iniciar Sesión</a>
-        </li>
-      </ul>
+    <nav class="l-header__nav" aria-label="Navegación principal">
+      <a
+        class="l-header__link"
+        href="#productos"
+        (click)="scrollTo($event, '#productos')"
+      >
+        {{ content.enlaceProductos }}
+      </a>
+      <a
+        class="l-header__link"
+        href="#como-pedir"
+        (click)="scrollTo($event, '#como-pedir')"
+      >
+        {{ content.enlaceComoPedir }}
+      </a>
+      <a class="l-header__link l-header__link--admin" routerLink="/admin">
+        {{ content.enlaceIngresar }}
+      </a>
+    </nav>
 
-      <!-- Mobile Menu Toggle -->
-      <div class="nav-toggle" (click)="toggleMenu()">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </div>
-    </div>
-  </nav>
+    <a
+      class="l-header__cta"
+      [href]="whatsappUrl"
+      target="_blank"
+      rel="noopener"
+    >
+      {{ content.botonPedir }}
+    </a>
+  </div>
+
+  <div class="l-header__progress" aria-hidden="true"></div>
 </header>
