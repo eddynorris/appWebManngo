@@ -1,20 +1,41 @@
-<section id="hero" class="hero">
-  <div class="hero-content">
-    <div class="hero-text">
-      <h1 class="hero-title">
-        <span class="title-line">POTENCIA QUE TRANSFORMA</span>
-        <span class="title-line">UN SABOR QUE PERDURA</span>
-      </h1>
-      <p class="hero-subtitle">
-        Carbon Vegetal de primera para su negocio, parrilla u hogar
-        Atendemos a Abancay, Andahuaylas y Aymaraes
-      </p>
-      <div class="hero-buttons">
-        <button (click)="scrollToProducts()" class="btn-primary">VER PRODUCTOS</button>
-      </div>
+<section id="hero" #heroSection class="l-hero">
+  <!-- VIDEO HERO: reemplazar assets/landing/hero/hero.{webm,mp4} y hero-poster.webp; regenerar con scripts/preparar-medios-landing.sh -->
+  <video
+    #heroVideo
+    class="l-hero__video"
+    muted
+    loop
+    playsinline
+    preload="none"
+    [poster]="media.poster"
+    aria-hidden="true"
+  >
+    <source [src]="media.webm" type="video/webm" />
+    <source [src]="media.mp4" type="video/mp4" />
+  </video>
+
+  <div class="l-hero__veil" aria-hidden="true"></div>
+  <canvas #emberCanvas class="l-hero__canvas" aria-hidden="true"></canvas>
+
+  <div class="l-hero__content">
+    <p class="l-hero__eyebrow">{{ content.etiqueta }}</p>
+    <h1 class="l-hero__title">{{ content.titulo }}</h1>
+    <div class="l-hero__actions">
+      <a
+        class="l-btn l-btn--primary"
+        [href]="whatsappUrl"
+        target="_blank"
+        rel="noopener"
+      >
+        {{ content.ctaPrincipal }}
+      </a>
+      <button
+        type="button"
+        class="l-btn l-btn--ghost"
+        (click)="scrollToProducts()"
+      >
+        {{ content.ctaSecundario }}
+      </button>
     </div>
-  </div>
-  <div class="hero-background">
-    <video #heroVideo src="assets/videos/carbon-video.mp4" autoplay loop muted playsinline class="hero-video"></video>
   </div>
 </section>

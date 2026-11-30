@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
-import { ProyeccionesPageComponent } from './proyecciones-page.component';
+import ProyeccionesPageComponent from './proyecciones-page.component';
 import { ClienteService } from '../../../clientes/services/cliente.service';
 import { Router } from '@angular/router';
 import { NotificationService } from '../../../../../shared/services/notification.service';

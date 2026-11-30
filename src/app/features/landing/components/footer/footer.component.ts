@@ -1,83 +1,47 @@
-import { ChangeDetectionStrategy, Component, inject, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FaqModalComponent } from '../modals/faq-modal/faq-modal.component';
-import { PrivacyPolicyModalComponent } from '../modals/privacy-policy-modal/privacy-policy-modal.component';
-import { TermsConditionsModalComponent } from '../modals/terms-conditions-modal/terms-conditions-modal.component';
-import { OurStoryModalComponent } from '../modals/our-story-modal/our-story-modal.component';
-import { FontAwesomeModule, FaIconLibrary } from '@fortawesome/angular-fontawesome';
-import { faFacebookF, faInstagram, faYoutube } from '@fortawesome/free-brands-svg-icons';
-import { faFire } from '@fortawesome/free-solid-svg-icons';
-import { SmoothScrollService } from '../../services/smooth-scroll.service';
-
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { FaIconLibrary, FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import {
+  faFacebookF,
+  faInstagram,
+  faYoutube,
+} from '@fortawesome/free-brands-svg-icons';
+import {
+  FOOTER_CONTENT,
+  LOGO_ASSET,
+  LegalDocType,
+  REDES_SOCIALES,
+  TELEFONOS,
+} from '../../landing.content';
+import { LegalDialogComponent } from '../legal-dialog/legal-dialog.component';
 
 @Component({
   selector: 'app-landing-footer',
   standalone: true,
-  imports: [
-    CommonModule,
-    FaqModalComponent,
-    PrivacyPolicyModalComponent,
-    TermsConditionsModalComponent,
-    OurStoryModalComponent,
-    FontAwesomeModule
-  ],
+  imports: [FontAwesomeModule, LegalDialogComponent],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LandingFooterComponent {
-  private readonly smoothScrollService = inject(SmoothScrollService);
-  private readonly library = inject(FaIconLibrary);
+  private readonly iconLibrary = inject(FaIconLibrary);
 
-  isMenuOpen = false;
+  readonly content = FOOTER_CONTENT;
+  readonly logoSrc = LOGO_ASSET;
+  readonly telefonos = TELEFONOS;
+  readonly redes = REDES_SOCIALES;
+  readonly currentYear = new Date().getFullYear();
 
-  showPrivacyModal = signal(false);
-  showTermsModal = signal(false);
-  showStoryModal = signal(false);
-  showFaqModal = signal(false);
-
-  // FontAwesome icons
-  faFire = faFire;
+  readonly activeLegalDoc = signal<LegalDocType | null>(null);
 
   constructor() {
-    this.library.addIcons(faFacebookF, faInstagram, faYoutube);
+    this.iconLibrary.addIcons(faFacebookF, faInstagram, faYoutube);
   }
 
-  currentYear = computed(() => new Date().getFullYear());
-
-  openPrivacyModal(): void {
-    this.showPrivacyModal.set(true);
+  openLegal(docType: LegalDocType): void {
+    this.activeLegalDoc.set(docType);
   }
 
-  closePrivacyModal(): void {
-    this.showPrivacyModal.set(false);
-  }
-
-  openTermsModal(): void {
-    this.showTermsModal.set(true);
-  }
-
-  closeTermsModal(): void {
-    this.showTermsModal.set(false);
-  }
-
-  openStoryModal(): void {
-    this.showStoryModal.set(true);
-  }
-
-  closeStoryModal(): void {
-    this.showStoryModal.set(false);
-  }
-
-  openFaqModal(): void {
-    this.showFaqModal.set(true);
-  }
-
-  closeFaqModal(): void {
-    this.showFaqModal.set(false);
-  }
-
-  scrollToSection(sectionId: string): void {
-    this.smoothScrollService.scrollToSection(sectionId);
+  closeLegal(): void {
+    this.activeLegalDoc.set(null);
   }
 }

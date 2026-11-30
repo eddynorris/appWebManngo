@@ -1,0 +1,128 @@
+.l-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(680px, calc(100vw - 2rem));
+  max-height: min(84dvh, 740px);
+  background-color: var(--l-carbon-2);
+  color: var(--l-hueso);
+  border: 1px solid var(--l-linea);
+  border-radius: 2px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    display 0.28s allow-discrete,
+    overlay 0.28s allow-discrete;
+
+  &[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgb(13 12 11 / 0);
+    transition:
+      background-color 0.28s ease,
+      display 0.28s allow-discrete,
+      overlay 0.28s allow-discrete;
+  }
+
+  &[open]::backdrop {
+    background-color: rgb(13 12 11 / 0.8);
+
+    @starting-style {
+      background-color: rgb(13 12 11 / 0);
+    }
+  }
+}
+
+.l-dialog__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(84dvh, 740px);
+}
+
+.l-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--l-linea);
+}
+
+.l-dialog__title {
+  margin: 0;
+  font-family: var(--l-font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--l-hueso);
+}
+
+.l-dialog__close {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--l-ceniza-claro);
+  border: 1px solid var(--l-linea);
+  border-radius: 2px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--l-hueso);
+    border-color: var(--l-ambar);
+  }
+}
+
+.l-dialog__content {
+  padding: 1.25rem;
+  overflow-y: auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.l-dialog__section {
+  h3 {
+    margin: 0 0 0.45rem;
+    font-family: var(--l-font-mono);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--l-ambar);
+  }
+
+  p,
+  li {
+    margin: 0 0 0.5rem;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--l-ceniza-claro);
+  }
+
+  ul {
+    margin: 0.25rem 0 0.5rem;
+    padding-left: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .l-dialog,
+  .l-dialog::backdrop {
+    transition: none;
+  }
+}

@@ -1,35 +1,26 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { SmoothScrollService } from '../../services/smooth-scroll.service';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { HEADER_CONTENT, LOGO_ASSET, WHATSAPP } from '../../landing.content';
+import { LandingMotionService } from '../../services/landing-motion.service';
+import { MENSAJE_GENERAL, buildWhatsappUrl } from '../../utils/whatsapp';
 
 @Component({
   selector: 'app-landing-header',
   standalone: true,
-  imports: [CommonModule],
+  imports: [RouterLink],
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.scss'],
+  styleUrl: './header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class LandingHeaderComponent implements OnInit {
-  private readonly smoothScrollService = inject(SmoothScrollService);
-  
-  isMenuOpen = false;
-  activeSection = this.smoothScrollService.getActiveSection();
+export class LandingHeaderComponent {
+  private readonly motion = inject(LandingMotionService);
 
-  ngOnInit(): void {
-    this.smoothScrollService.initializeScrollSpy();
-  }
+  readonly content = HEADER_CONTENT;
+  readonly logoSrc = LOGO_ASSET;
+  readonly whatsappUrl = buildWhatsappUrl(WHATSAPP, MENSAJE_GENERAL);
 
-  toggleMenu(): void {
-    this.isMenuOpen = !this.isMenuOpen;
-  }
-
-  scrollToSection(sectionId: string): void {
-    this.smoothScrollService.scrollToSection(sectionId);
-    this.isMenuOpen = false; // Cerrar menú móvil después de navegar
-  }
-
-  isActiveSection(sectionId: string): boolean {
-    return this.activeSection() === sectionId;
+  scrollTo(event: Event, target: string): void {
+    event.preventDefault();
+    this.motion.scrollTo(target);
   }
 }

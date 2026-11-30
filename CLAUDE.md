@@ -2,118 +2,52 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project Overview
+Angular 20 SPA (standalone components, signals) para Manngo J&K: landing pública (`/landing`) y panel
+administrativo (`/admin`) de ventas, pedidos, pagos, gastos, inventario, lotes, almacenes, producción
+(recetas), clientes, proveedores, proyecciones y reportes. El backend es una API REST externa (no está en este repo).
 
-**Manngo J&K** is an Angular 20 web application for inventory and business management. It serves both a landing page and an administrative dashboard for managing products, clients, sales, expenses, and inventory.
+## Comandos
+- `npm install` · `ng serve` (configuración `development` por defecto, http://localhost:4200)
+- `ng build` (configuración `production` por defecto) · `ng build --configuration development`
+- `ng test` (Karma + Jasmine, necesita Chrome) · un solo archivo: `ng test --include='src/app/features/admin/ventas/services/venta.service.spec.ts'`
+- No hay lint ni typecheck aparte: `ng build` es la comprobación de tipos.
+- Gestor de paquetes: hay `yarn.lock`; no hay `package-lock.json`.
 
-## Development Commands
+## Entornos y API
+- Los servicios llaman directamente a `${environment.apiUrl}/<recurso>`; no usan el prefijo `/api`.
+  `proxy.conf.json` existe pero `angular.json` no lo referencia: está sin uso.
+- `ng serve` / build `development` → `environment.development.ts` → `http://localhost:5000` (backend local).
+- Build `production` → `environment.ts` → `https://api.manngojk.com`.
+- Despliegue en Vercel (`.vercel/`). `set-env.js` exige `NG_APP_API_URL`, pero ignora su valor y escribe
+  `environment.prod.ts` con la URL fija; además ese archivo no se usa en ningún `fileReplacements`.
 
-- **Start development server**: `ng serve` or `npm start`
-- **Build for production**: `ng build`
-- **Build for development**: `ng build --configuration development`
-- **Watch mode**: `ng build --watch --configuration development`
-- **Run tests**: `ng test`
-- **Run single test file**: `ng test --include='**/*.spec.ts'`
+## Arquitectura
+- `app.routes.ts`: carga perezosa de `features/landing/landing.routes.ts` y `features/admin/admin.routes.ts`.
+- `admin.routes.ts`: `login` es pública; el resto cuelga de `AdminLayoutComponent` con `authGuard`. Cada módulo
+  tiene su `*.routes.ts` (`loadChildren`) o páginas sueltas (`loadComponent`, export default). El `data.title` de cada ruta da el título de la página.
+- Estructura por feature: `features/admin/<modulo>/{components,pages,services}`; páginas de lista y de
+  formulario (`*-list-page`, `*-form-page`), modales en `components/`.
+- Servicios: `providedIn: 'root'`, `inject(HttpClient)`, paginación con `page`/`per_page` y filtros como
+  `HttpParams`; varios recursos exponen `GET /<recurso>/form-data` para llenar los selects de los formularios.
+- Tipos: `src/app/types/contract.types.ts` está **generado a partir de `contract.txt` (OpenAPI) y no se edita a mano**.
+  Los demás `*.types.ts` son tipos propios por dominio. Referencia de la API: `API_OVERVIEW.md`, `contract.txt`.
+- HTTP (`app.config.ts`): interceptores en orden `loading → auth → error`. `authInterceptor` añade el JWT;
+  `errorInterceptor` centraliza los errores; `loadingInterceptor` alimenta `shared/services/loading.service.ts`.
+- Auth: `core/services/auth.service.ts` guarda token y usuario en `sessionStorage`; `currentUser` es una signal;
+  roles `admin | usuario | almacenero` (campo `rol`). `authGuard` solo comprueba que haya sesión, no el rol:
+  las restricciones por rol se aplican en los componentes.
+- Iconos FontAwesome registrados de forma global en `FaIconLibrary` dentro de `app.config.ts`: un icono nuevo
+  hay que añadirlo ahí.
+- Compartidos en `shared/components/`: `data-table` (con `data-table.types.ts` para columnas y acciones),
+  `table-filters`, `pagination`, `modal`, `confirmation-modal`, `client-select`, `form-field-error`, `toast`, `theme-toggle`.
+- Otros servicios de `core`: `theme.service.ts` (modo claro/oscuro), `voice-command.service.ts` (ventas por voz → `POST /transacciones/venta-completa`).
+  Chat flotante en `features/admin/chat`.
 
-The application runs on `http://localhost:4200/` in development mode.
-
-**Note**: No lint or typecheck commands are configured in package.json. Consider adding ESLint and TypeScript checking commands for code quality.
-
-## Architecture
-
-### Route Structure
-- **Landing**: `/landing` - Public marketing site with product showcase
-- **Admin**: `/admin` - Protected administrative dashboard
-- **Default**: Redirects to `/landing`
-
-### Feature-Based Architecture
-The application follows Angular's feature-based architecture:
-
-```
-src/app/
-├── core/           # Singleton services, guards, interceptors
-├── features/       # Feature modules (landing, admin)
-├── shared/         # Reusable components, pipes, directives
-└── types/          # TypeScript type definitions
-```
-
-### Admin Features
-- **Dashboard**: Overview with client debt tracking
-- **Clientes**: Customer management
-- **Productos**: Product catalog management  
-- **Inventarios**: Stock management with adjustment tracking
-- **Ventas**: Sales transactions and reporting
-- **Pedidos**: Order management
-- **Gastos**: Expense tracking
-- **Pagos**: Payment processing
-- **Reportes**: Inventory and business reports
-- **Users**: User account management
-
-### Key Services
-- **AuthService**: JWT-based authentication with role-based access (`admin`, `usuario`, `almacenero`)
-- **LoadingService**: Global loading state management
-- **NotificationService**: Toast notifications
-- All business logic is organized in feature-specific services
-
-### Shared Components
-- **DataTableComponent**: Generic table with sorting, actions, and custom cell rendering
-- **ModalComponent**: Reusable modal dialogs
-- **PaginationComponent**: Table pagination
-- **ButtonComponent**: Consistent button styling
-- **SpinnerComponent**: Loading indicators
-
-## Environment Configuration
-
-- **Development**: Uses `src/environments/environment.development.ts` 
-- **Production**: Uses `src/environments/environment.prod.ts`
-- **API Proxy**: Development requests to `/api` are proxied to `https://api.manngojk.lat` via `proxy.conf.json`
-
-## Authentication & Authorization
-
-- JWT tokens stored in sessionStorage
-- Role-based access control with `AuthGuard`
-- Auth interceptor handles token attachment
-- Supports roles: `admin`, `usuario`, `almacenero`
-
-## Styling
-
-- **SCSS Architecture**: Uses SCSS with component-scoped styles following a "Global-First" approach
-- **Global utilities**: Defined in `src/styles/_components.scss` - always check for existing classes before writing component styles
-- **Design tokens**: All values (colors, spacing, etc.) defined in `src/styles/_variables.scss` - never use hardcoded values
-- **Global styles**: Main entry point at `src/styles.scss`
-- **Icons**: FontAwesome icons integrated via `@fortawesome/angular-fontawesome`
-
-**Key principles from Cursor rules**:
-- Always use design tokens from `_variables.scss` instead of hardcoded values
-- Leverage global utility classes from `_components.scss` before writing component-specific styles
-- Component SCSS files should be minimal and only for truly unique layouts
-
-## API Integration
-
-- All HTTP services extend from base patterns
-- Error handling via `ErrorInterceptor`  
-- Loading states managed via `LoadingInterceptor`
-- RESTful API conventions followed
-
-## Testing
-
-- Uses Jasmine and Karma for unit testing
-- Test files follow `*.spec.ts` naming convention
-- Run tests with `ng test`
-- Test files already exist for most services in the features structure
-
-## Code Standards (from Cursor Rules)
-
-**Angular Best Practices**:
-- Use standalone components (default behavior in Angular 20)
-- Use signals for state management with `computed()` for derived state
-- Use `input()` and `output()` functions instead of decorators
-- Set `changeDetection: ChangeDetectionStrategy.OnPush` for all components
-- Use native control flow (`@if`, `@for`, `@switch`) instead of structural directives
-- Use `inject()` function instead of constructor injection
-- Use `providedIn: 'root'` for singleton services
-
-**TypeScript Standards**:
-- Use strict type checking (avoid `any`, prefer `unknown`)
-- Prefer type inference when obvious
-- Use reactive forms over template-driven forms
+## Convenciones (de `.cursor/rules/`)
+- Angular: componentes standalone con `ChangeDetectionStrategy.OnPush`; `input()`/`output()` en vez de decoradores;
+  `inject()` en vez de inyección por constructor; signals y `computed()` para el estado; control de flujo nativo
+  (`@if`, `@for`, `@switch`); formularios reactivos; evitar `any`.
+- Estilos «global-first»: primero las clases globales de `src/styles/_components.scss`; los valores salen de
+  `_variables.scss` (tokens SCSS) y `_theme-tokens.scss` (propiedades CSS `--color-*` para claro/oscuro), nunca
+  valores fijos. El SCSS de un componente es solo para layouts únicos y `:host`.
+- Textos de la interfaz y nombres de dominio en español (`ventas`, `cliente_id`, `saldo_pendiente`).

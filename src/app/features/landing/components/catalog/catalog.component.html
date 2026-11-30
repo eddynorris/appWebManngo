@@ -1,0 +1,152 @@
+<section id="productos" class="l-catalog">
+  <div class="l-catalog__container">
+    <header class="l-catalog__header">
+      <div class="l-catalog__heading-wrap">
+        <p class="l-catalog__eyebrow">{{ content.eyebrow }}</p>
+        <h2 class="l-catalog__title l-reveal-title">{{ content.titulo }}</h2>
+      </div>
+      <p class="l-catalog__count">{{ productCountLabel() }}</p>
+    </header>
+
+    <div class="l-catalog__controls">
+      <div class="l-filter-group" role="group" aria-label="Filtrar catálogo">
+        @for (filtro of content.filtros; track filtro.id) {
+          <button
+            type="button"
+            class="l-seg-btn"
+            [class.is-active]="selectedFilter() === filtro.id"
+            [attr.aria-pressed]="selectedFilter() === filtro.id"
+            (click)="setFilter(filtro.id)"
+          >
+            {{ filtro.label }}
+          </button>
+        }
+      </div>
+
+      <div class="l-prefs-bar">
+        <div class="l-pref-group" role="group" [attr.aria-label]="content.labelCiudad">
+          <span class="l-pref-group__label">{{ content.labelCiudad }}</span>
+          <div class="l-pref-group__pills">
+            @for (ciudad of ciudades; track ciudad) {
+              <button
+                type="button"
+                class="l-seg-btn"
+                [class.is-active]="orderPrefs.ciudad() === ciudad"
+                [attr.aria-pressed]="orderPrefs.ciudad() === ciudad"
+                (click)="selectCiudad(ciudad)"
+              >
+                {{ ciudad }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="l-pref-group" role="group" [attr.aria-label]="content.labelEntrega">
+          <span class="l-pref-group__label">{{ content.labelEntrega }}</span>
+          <div class="l-pref-group__pills">
+            @for (opcion of entregaOpciones; track opcion.id) {
+              <button
+                type="button"
+                class="l-seg-btn"
+                [class.is-active]="orderPrefs.entrega() === opcion.id"
+                [attr.aria-pressed]="orderPrefs.entrega() === opcion.id"
+                (click)="selectEntrega(opcion.id)"
+              >
+                {{ opcion.label }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    @defer (on viewport) {
+      <div class="l-catalog__grid">
+        @for (product of filteredProducts(); track product.id; let i = $index) {
+          <article
+            class="l-product-card"
+            data-testid="product-card"
+            [style.--i]="i"
+            [style.view-transition-name]="'card-' + product.id"
+          >
+            <div class="l-product-card__media">
+              <img
+                [ngSrc]="product.imagen"
+                fill
+                loading="lazy"
+                [alt]="product.nombre + ' ' + product.peso"
+                class="l-product-card__img"
+              />
+            </div>
+
+            <div class="l-product-card__body">
+              <p class="l-product-card__meta">
+                {{ product.formato }} · {{ product.peso }}
+              </p>
+              <h3 class="l-product-card__name">{{ product.nombre }}</h3>
+              <p class="l-product-card__desc">{{ product.descripcion }}</p>
+
+              <p
+                class="l-product-card__price"
+                [class.l-product-card__price--store]="product.precio === null"
+                data-testid="product-price"
+              >
+                {{ getPriceText(product.precio) }}
+              </p>
+
+              @if (product.precio !== null) {
+                <div class="l-qty">
+                  <button
+                    type="button"
+                    class="l-qty__btn"
+                    [disabled]="getCantidad(product.id) <= 1"
+                    [attr.aria-label]="'Disminuir cantidad de ' + product.nombre + ' ' + product.peso"
+                    (click)="changeCantidad(product.id, -1)"
+                  >
+                    −
+                  </button>
+                  <span class="l-qty__value" aria-live="polite">
+                    {{ getCantidad(product.id) }}
+                  </span>
+                  <button
+                    type="button"
+                    class="l-qty__btn"
+                    [disabled]="getCantidad(product.id) >= 99"
+                    [attr.aria-label]="'Aumentar cantidad de ' + product.nombre + ' ' + product.peso"
+                    (click)="changeCantidad(product.id, 1)"
+                  >
+                    +
+                  </button>
+                </div>
+              }
+
+              <a
+                class="l-product-card__cta"
+                data-testid="order-link"
+                [href]="getOrderUrl(product)"
+                target="_blank"
+                rel="noopener"
+              >
+                {{ product.precio !== null ? content.ctaConPrecio : content.ctaSinPrecio }}
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    } @placeholder {
+      <div class="l-catalog__placeholder" aria-hidden="true"></div>
+    }
+
+    <aside class="l-catalog__wholesale">
+      <p class="l-catalog__wholesale-text">{{ content.franjaMayoristaTexto }}</p>
+      <a
+        class="l-btn l-btn--ghost"
+        [href]="wholesaleHref"
+        target="_blank"
+        rel="noopener"
+      >
+        {{ content.franjaMayoristaCta }}
+      </a>
+    </aside>
+  </div>
+</section>
