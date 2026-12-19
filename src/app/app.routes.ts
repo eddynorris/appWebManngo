@@ -2,7 +2,9 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
-    path: 'landing',
+    // La landing vive en la raíz: es la dirección que se envía a los buscadores (ver src/sitemap.xml).
+    path: '',
+    pathMatch: 'full',
     loadChildren: () => import('./features/landing/landing.routes').then(m => m.LANDING_ROUTES)
   },
   {
@@ -11,12 +13,13 @@ export const routes: Routes = [
     // Agregaremos un AuthGuard aquí más adelante
   },
   {
-    path: '',
-    redirectTo: 'landing',
+    // Dirección antigua de la landing: se conserva para los enlaces ya compartidos.
+    path: 'landing',
+    redirectTo: '',
     pathMatch: 'full'
   },
   {
     path: '**',
-    redirectTo: 'landing' // O una página 404
+    redirectTo: '' // O una página 404
   }
 ];

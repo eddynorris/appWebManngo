@@ -1,0 +1,6 @@
+# Manngo J&K: la landing es pública; el panel administrativo no se rastrea.
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://www.manngojk.com/sitemap.xml
