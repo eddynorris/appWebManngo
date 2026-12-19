@@ -174,8 +174,8 @@ export const HEADER_CONTENT = {
 } as const;
 
 export const HERO_CONTENT = {
-  etiqueta: 'CARBÓN SELECTO · ABANCAY · ANDAHUAYLAS',
-  titulo: 'Ya estás en el lugar correcto para pedir tu carbón.',
+  etiqueta: 'CARBÓN SELECTO · DIRECTO A TU PARRILLA',
+  titulo: 'Carbón vegetal en Abancay y Andahuaylas.',
   ctaPrincipal: 'Pedir por WhatsApp',
   ctaSecundario: 'Ver productos',
 } as const;
@@ -200,8 +200,7 @@ export const BENEFICIOS_ROTACION: readonly BeneficioRotacion[] = [
   {
     numero: '04',
     titulo: 'Madera dura.',
-    // TODO(Eddy): confirmar texto del tipo de madera
-    texto: 'Carbón de madera dura, seleccionado para la parrilla.',
+    texto: 'Carbón de quebracho y algarrobo, maderas duras seleccionadas para la parrilla.',
   },
 ];
 
@@ -255,7 +254,7 @@ export const COMO_PEDIR_CONTENT = {
     {
       pregunta: '¿Dónde atienden?',
       respuesta:
-        'Atendemos en todo Abancay y Andahuaylas. Tenemos almacenes en Tamburco (Abancay) y en Andahuaylas; te enviamos la ubicación exacta por WhatsApp.',
+        'Atendemos en todo Abancay y Andahuaylas. Nuestros almacenes están en el Pasaje Manuel Odría s/n, Tamburco (Abancay), y en la Avenida Perú s/n (Andahuaylas). Si lo necesitas, te enviamos la ubicación por WhatsApp.',
     },
     {
       pregunta: '¿En qué horario?',
@@ -300,42 +299,51 @@ export const LEGAL_CONTENT: Record<LegalDocType, LegalDocument> = {
     titulo: 'Política de Privacidad',
     secciones: [
       {
-        titulo: '1. Información que Recopilamos',
+        titulo: '1. Quiénes somos',
         parrafos: [
-          'En Manngo, recopilamos únicamente la información necesaria para brindarle nuestros servicios de calidad. Esto incluye datos de contacto como nombre, email y teléfono cuando se registra en nuestro sitio web o realiza una compra.',
+          'Manngo J&K EIRL vende carbón vegetal y briquetas en Abancay y Andahuaylas (Apurímac, Perú). Esta política explica qué datos tuyos tratamos cuando visitas este sitio o nos haces un pedido.',
         ],
       },
       {
-        titulo: '2. Uso de la Información',
-        parrafos: ['Utilizamos su información personal para:'],
+        titulo: '2. Datos que tratamos',
+        parrafos: [
+          'Este sitio no tiene registro de clientes ni formularios de pago. Tus datos nos llegan cuando nos escribes o nos llamas para hacer un pedido:',
+        ],
         lista: [
-          'Procesar y entregar sus pedidos',
-          'Comunicarnos sobre el estado de sus compras',
-          'Enviar información sobre nuevos productos y promociones (si ha optado por recibirlas)',
-          'Mejorar nuestros servicios y experiencia del usuario',
+          'Tu nombre y tu número de teléfono o WhatsApp',
+          'La dirección de entrega, si pides delivery',
+          'El detalle de tu pedido y la forma de pago',
+          'Tu DNI o RUC, solo si pides un comprobante a tu nombre',
         ],
       },
       {
-        titulo: '3. Protección de Datos',
-        parrafos: [
-          'Nos comprometemos a proteger su información personal mediante medidas de seguridad técnicas y organizacionales apropiadas. No vendemos, intercambiamos ni transferimos su información personal a terceros sin su consentimiento, excepto cuando sea necesario para completar una transacción o cumplir con requisitos legales.',
-        ],
-      },
-      {
-        titulo: '4. Cookies',
-        parrafos: [
-          'Nuestro sitio web utiliza cookies para mejorar su experiencia de navegación y analizar el tráfico. Puede configurar su navegador para rechazar cookies, aunque esto puede afectar la funcionalidad del sitio.',
-        ],
-      },
-      {
-        titulo: '5. Sus Derechos',
-        parrafos: ['Usted tiene derecho a:'],
+        titulo: '3. Para qué los usamos',
+        parrafos: ['Usamos tus datos únicamente para:'],
         lista: [
-          'Acceder a su información personal',
-          'Corregir datos inexactos',
-          'Solicitar la eliminación de sus datos',
-          'Oponerse al procesamiento de sus datos',
-          'Solicitar la portabilidad de sus datos',
+          'Preparar y entregar tu pedido',
+          'Coordinar el recojo en almacén o el delivery',
+          'Emitir tu comprobante de pago',
+          'Responder tus consultas y reclamos',
+        ],
+        parrafoFinal:
+          'No vendemos tus datos ni te enviamos publicidad sin tu permiso. Solo los compartimos con el motorizado que hace la entrega y con las autoridades cuando la ley lo exige.',
+      },
+      {
+        titulo: '4. Cookies y navegación',
+        parrafos: [
+          'Este sitio no usa cookies de publicidad ni de seguimiento. La ciudad y el tipo de entrega que eliges en el catálogo solo sirven para armar tu mensaje de pedido y no se guardan.',
+        ],
+      },
+      {
+        titulo: '5. WhatsApp y redes sociales',
+        parrafos: [
+          'Los pedidos se hacen por WhatsApp, y nuestras redes están en Facebook, Instagram y YouTube. Lo que compartes en esas plataformas también se rige por las políticas de cada una.',
+        ],
+      },
+      {
+        titulo: '6. Tus derechos',
+        parrafos: [
+          'Puedes pedirnos acceder a tus datos, corregirlos, eliminarlos u oponerte a su uso, conforme a la Ley N.° 29733, Ley de Protección de Datos Personales. Escríbenos por WhatsApp al 927 577 215 y te respondemos.',
         ],
       },
     ],
@@ -344,74 +352,72 @@ export const LEGAL_CONTENT: Record<LegalDocType, LegalDocument> = {
     titulo: 'Términos y Condiciones',
     secciones: [
       {
-        titulo: '1. Aceptación de los Términos',
+        titulo: '1. Sobre este sitio',
         parrafos: [
-          'Al acceder y utilizar el sitio web de Manngo, usted acepta cumplir con estos términos y condiciones. Si no está de acuerdo con alguno de estos términos, no debe utilizar nuestro sitio web.',
+          'Este sitio muestra el catálogo de Manngo J&K EIRL y te ayuda a hacer tu pedido por WhatsApp. Al usarlo aceptas estos términos.',
         ],
       },
       {
-        titulo: '2. Productos y Servicios',
+        titulo: '2. Productos y precios',
         parrafos: [
-          'Manngo se especializa en la producción y distribución de productos alimentarios de alta calidad. Nos reservamos el derecho de:',
+          'Vendemos carbón vegetal y briquetas en las presentaciones del catálogo. Ten en cuenta que:',
         ],
         lista: [
-          'Modificar la disponibilidad de productos sin previo aviso',
-          'Cambiar precios y especificaciones de productos',
-          'Discontinuar productos según nuestras políticas comerciales',
+          'Los precios publicados están en soles y pueden cambiar sin previo aviso',
+          'El precio válido es el que te confirmamos por WhatsApp al tomar tu pedido',
+          'Algunos productos no muestran precio porque se venden en tiendas: consúltanos',
+          'La disponibilidad depende del stock de cada almacén',
         ],
       },
       {
-        titulo: '3. Pedidos y Pagos',
-        parrafos: ['Al realizar un pedido, usted confirma que:'],
+        titulo: '3. Pedidos y pagos',
+        parrafos: [
+          'Tu pedido queda confirmado cuando te respondemos por WhatsApp con el total y la forma de entrega. Aceptamos efectivo, transferencia, Yape o Plin.',
+          'Las ventas por mayor a tiendas, pollerías y restaurantes se cotizan aparte.',
+        ],
+      },
+      {
+        titulo: '4. Recojo y delivery',
+        parrafos: [
+          'Puedes recoger tu pedido sin costo en nuestros almacenes de Tamburco (Abancay) y Andahuaylas.',
+          'El delivery lo hace un motorizado independiente y se le paga directamente a él. Su costo depende de la distancia y no está incluido en el precio del producto. Los horarios de entrega se coordinan por WhatsApp y son aproximados.',
+        ],
+      },
+      {
+        titulo: '5. Cambios y reclamos',
+        parrafos: [
+          'Revisa tu pedido al recibirlo. Aceptamos cambios o devoluciones cuando el producto llega dañado, húmedo o no corresponde a lo que pediste:',
+        ],
         lista: [
-          'La información proporcionada es veraz y completa',
-          'Tiene autorización para usar el método de pago seleccionado',
-          'Acepta pagar el precio total incluyendo impuestos y gastos de envío',
+          'Avísanos por WhatsApp dentro de las 24 horas de haberlo recibido',
+          'Envíanos una foto del producto y del empaque',
         ],
         parrafoFinal:
-          'Nos reservamos el derecho de cancelar pedidos por razones de disponibilidad, errores en precios o problemas con el método de pago.',
+          'Esto no limita los derechos que te reconoce el Código de Protección y Defensa del Consumidor.',
       },
       {
-        titulo: '4. Entrega y Transporte',
+        titulo: '6. Uso seguro del carbón',
         parrafos: [
-          'Los tiempos de entrega son estimados y pueden variar según la ubicación y disponibilidad. Manngo no se hace responsable por retrasos causados por circunstancias fuera de nuestro control.',
+          'El carbón es un producto inflamable. Úsalo solo en parrillas y cocinas hechas para carbón, en lugares ventilados y nunca en ambientes cerrados, porque al arder produce monóxido de carbono. Guárdalo en un lugar seco y lejos del fuego.',
+          'Manngo J&K no responde por los daños causados por un uso distinto al indicado.',
         ],
       },
       {
-        titulo: '5. Devoluciones y Reembolsos',
-        parrafos: ['Debido a la naturaleza perecedera de nuestros productos:'],
-        lista: [
-          'Solo aceptamos devoluciones por productos defectuosos o dañados',
-          'Las reclamaciones deben realizarse dentro de las 24 horas posteriores a la entrega',
-          'Se requiere evidencia fotográfica para procesar reclamos',
-        ],
-      },
-      {
-        titulo: '6. Uso del Sitio Web',
-        parrafos: ['Usted se compromete a:'],
-        lista: [
-          'Usar el sitio web únicamente para fines legales',
-          'No interferir con el funcionamiento del sitio',
-          'No realizar actividades que puedan dañar nuestra reputación',
-          'Respetar los derechos de propiedad intelectual',
-        ],
-      },
-      {
-        titulo: '7. Limitación de Responsabilidad',
+        titulo: '7. Contenido del sitio',
         parrafos: [
-          'Manngo no será responsable por daños indirectos, incidentales o consecuenciales que puedan surgir del uso de nuestros productos o servicios, excepto en los casos expresamente previstos por la ley.',
+          'Los textos, fotos y videos de este sitio pertenecen a Manngo J&K EIRL; las marcas de terceros pertenecen a sus titulares. El acceso «Ingresar» es solo para personal autorizado.',
         ],
       },
       {
-        titulo: '8. Modificaciones',
+        titulo: '8. Cambios en estos términos',
         parrafos: [
-          'Nos reservamos el derecho de modificar estos términos y condiciones en cualquier momento. Las modificaciones entrarán en vigor inmediatamente después de su publicación en el sitio web.',
+          'Podemos actualizar estos términos. La versión vigente es la que está publicada en este sitio.',
         ],
       },
       {
         titulo: '9. Contacto',
         parrafos: [
-          'Para cualquier consulta sobre estos términos y condiciones, puede contactarnos a través de nuestros canales oficiales de atención al cliente.',
+          'Para cualquier consulta escríbenos por WhatsApp al 927 577 215 o llámanos al 983 608 979.',
         ],
       },
     ],
