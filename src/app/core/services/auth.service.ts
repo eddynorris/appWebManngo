@@ -1,7 +1,7 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject, signal, computed } from '@angular/core';
 import { Router } from '@angular/router';
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { jwtDecode } from 'jwt-decode';
 
@@ -31,7 +31,10 @@ export class AuthService {
       .pipe(
         tap((response) => this.setSession(response)),
         map(() => true),
-        catchError(() => of(false))
+        // 429: demasiados intentos. Se propaga para que el login explique que hay que esperar.
+        catchError((err: HttpErrorResponse) =>
+          err.status === 429 ? throwError(() => err) : of(false)
+        )
       );
   }
 

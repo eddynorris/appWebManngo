@@ -3,6 +3,7 @@ import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged, finalize } from 'rxjs/operators';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../../../../core/services/auth.service';
 import { ClienteService } from '../../services/cliente.service';
 import { Cliente, Pagination } from '../../../../../types/contract.types';
 import { DataTableComponent } from '../../../../../shared/components/data-table/data-table.component';
@@ -36,6 +37,12 @@ export default class ClientesListPageComponent implements OnDestroy {
   private readonly router = inject(Router);
   private readonly notificationService = inject(NotificationService);
   private readonly loadingService = inject(LoadingService);
+  private readonly authService = inject(AuthService);
+
+  // La API solo permite exportar clientes a admin y gerente
+  readonly canExport = computed(() =>
+    ['admin', 'gerente'].includes(this.authService.currentUser()?.rol ?? '')
+  );
 
   // FontAwesome icons
   faPlus = faPlus;

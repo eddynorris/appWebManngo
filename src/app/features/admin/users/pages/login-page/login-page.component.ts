@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -47,8 +48,13 @@ export default class LoginPageComponent {
             this.errorMessage.set('Usuario o contraseña incorrectos.');
           }
         },
-        error: () => {
-          this.errorMessage.set('Ocurrió un error inesperado. Por favor, inténtalo de nuevo.');
+        error: (err: HttpErrorResponse) => {
+          const mensajeApi = err.error?.message;
+          this.errorMessage.set(
+            err.status === 429
+              ? (typeof mensajeApi === 'string' ? mensajeApi : 'Demasiados intentos. Espera unos minutos e inténtalo de nuevo.')
+              : 'Ocurrió un error inesperado. Por favor, inténtalo de nuevo.'
+          );
         }
       });
   }

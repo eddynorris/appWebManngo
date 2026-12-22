@@ -30,10 +30,12 @@
         </select>
       </div>
 
+      @if (canExport()) {
       <button class="btn-export" (click)="handleExportExcel()" [disabled]="isLoading()">
         <fa-icon [icon]="faDownload"></fa-icon>
         Descargar Excel
       </button>
+      }
     </div>
 
     <div class="results-info">
