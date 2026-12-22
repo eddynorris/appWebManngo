@@ -200,7 +200,7 @@ export const BENEFICIOS_ROTACION: readonly BeneficioRotacion[] = [
   {
     numero: '04',
     titulo: 'Madera dura.',
-    texto: 'Carbón de quebracho y algarrobo, maderas duras seleccionadas para la parrilla.',
+    texto: 'Carbón de quebracho, madera dura seleccionada para la parrilla.',
   },
 ];
 
